@@ -237,6 +237,9 @@
       }
     }
   },
+  "deadline_successor": {
+    "days_lookup": 90
+  },
   "vacant_triage_owner": {
     "must_run": ["Mon"]
   },

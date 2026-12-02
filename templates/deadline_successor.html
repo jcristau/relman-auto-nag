@@ -1,0 +1,35 @@
+<p>
+    The following recurring {{ plural('bug was', data, pword='bugs were') }} resolved, and the next {{ plural('occurrence', data) }} filed:
+</p>
+<table {{ table_attrs }}>
+    <thead>
+        <tr>
+            <th>Bug</th>
+            <th>Summary</th>
+            <th>Component</th>
+            <th>Next deadline</th>
+            <th>Next bug</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i, (bugid, summary, product, component, due, successor) in enumerate(data) -%}
+            <tr {% if i % 2 == 0 %}bgcolor="#E0E0E0"
+            {% endif -%}
+            >
+            <td>
+                <a href="https://bugzilla.mozilla.org/show_bug.cgi?id={{ bugid }}">{{ bugid }}</a>
+            </td>
+            <td>{{ summary | e }}</td>
+            <td>{{ product | e }}::{{ component | e }}</td>
+            <td>{{ due }}</td>
+            <td>
+                {% if successor.isdigit() %}
+                    <a href="https://bugzilla.mozilla.org/show_bug.cgi?id={{ successor }}">{{ successor }}</a>
+                {% else %}
+                    {{ successor }}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor -%}
+</tbody>
+</table>
