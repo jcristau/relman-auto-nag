@@ -1,0 +1,52 @@
+{% if data %}
+    <p>
+        {{ plural('This tracking bug is', data, pword='These tracking bugs are') }} in {{ plural('its', data, pword='their') }} lead time or due within {{ lookahead_days }} days, for {{ team | e }}:
+    </p>
+    <table {{ table_attrs }}>
+        <thead>
+            <tr>
+                <th>Bug</th>
+                <th>Summary</th>
+                <th>Component</th>
+                <th>Assignee</th>
+                <th>Deadline</th>
+                <th>When / problem</th>
+                <th>Stage</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for i, (bugid, summary, product, component, assignee, due, when, stage, action) in enumerate(data) -%}
+                <tr {% if i % 2 == 0 %}bgcolor="#E0E0E0"
+                {% endif -%}
+                >
+                <td>
+                    <a href="https://bugzilla.mozilla.org/show_bug.cgi?id={{ bugid }}">{{ bugid }}</a>
+                </td>
+                <td>{{ summary | e }}</td>
+                <td>{{ product | e }}::{{ component | e }}</td>
+                <td>{{ assignee | e }}</td>
+                <td>{{ due }}</td>
+                <td>{{ when | e }}</td>
+                <td>
+                    {% if stage.name == "OVERDUE" %}
+                        <b>{{ stage }}</b>
+                    {% else %}
+                        {{ stage }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor -%}
+    </tbody>
+</table>
+{% else %}
+<p>For {{ team | e }}, no tracking bug is in its lead time or due within {{ lookahead_days }} days.</p>
+{% endif %}
+<p>{{ next }}</p>
+{% if deadline_unreadable %}
+    <p>
+        <b>BugBot could not read the deadline of {{ deadline_unreadable }} {{ plural('bug', deadline_unreadable) }}, so this list may be incomplete.</b>
+    </p>
+{% endif %}
+<p>
+    This summary is sent every week, even when there is nothing to list: if it stops arriving, BugBot has stopped running.
+</p>

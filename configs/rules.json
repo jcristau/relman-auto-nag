@@ -200,6 +200,43 @@
       }
     }
   },
+  "deadline_reminder": {
+    "lead_days": 30,
+    "due_soon_days": 7,
+    "renag_days": 7,
+    "lookahead_days": 90,
+    "weekly_digest_day": "Mon",
+    "teams": [
+      {
+        "name": "Release Engineering",
+        "components": ["Release Engineering"],
+        "emails": [],
+        "slack_channel": "CN77C0BUG"
+      }
+    ],
+    "escalation": {
+      "normal": {
+        "[0;+∞[": {
+          "supervisor": "n+1",
+          "days": ["Mon", "Tue", "Wed", "Thu", "Fri"]
+        }
+      },
+      "high": {
+        "[0;7[": {
+          "supervisor": "n+1",
+          "days": ["Mon", "Tue", "Wed", "Thu", "Fri"]
+        },
+        "[7;14[": {
+          "supervisor": "n+2",
+          "days": ["Mon", "Tue", "Wed", "Thu", "Fri"]
+        },
+        "[14;+∞[": {
+          "supervisor": "director",
+          "days": ["Mon", "Tue", "Wed", "Thu", "Fri"]
+        }
+      }
+    }
+  },
   "vacant_triage_owner": {
     "must_run": ["Mon"]
   },

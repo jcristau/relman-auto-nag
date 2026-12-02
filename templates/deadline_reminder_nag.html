@@ -1,0 +1,37 @@
+<p>
+    The following {{ plural('bug is', data, pword='bugs are') }} due soon, already <b>overdue</b>, or coming up without anybody assigned. Please finish the work and resolve the {{ plural('bug', data) }}, or comment on the {{ plural('bug', data) }} to explain what is blocking.
+</p>
+<table {{ table_attrs }}>
+    <thead>
+        <tr>
+            <th>Bug</th>
+            <th>Summary</th>
+            <th>Assignee</th>
+            <th>Deadline</th>
+            <th>When</th>
+            <th>Stage</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i, (bugid, summary, product, component, assignee, due, when, stage, action) in enumerate(data) -%}
+            <tr {% if i % 2 == 0 %}bgcolor="#E0E0E0"
+            {% endif -%}
+            >
+            <td>
+                <a href="https://bugzilla.mozilla.org/show_bug.cgi?id={{ bugid }}">{{ bugid }}</a>
+            </td>
+            <td>{{ summary | e }}</td>
+            <td>{{ assignee | e }}</td>
+            <td>{{ due }}</td>
+            <td>{{ when }}</td>
+            <td>
+                {% if stage.name == "OVERDUE" %}
+                    <b>{{ stage }}</b>
+                {% else %}
+                    {{ stage }}
+                {% endif %}
+            </td>
+        </tr>
+    {% endfor -%}
+</tbody>
+</table>

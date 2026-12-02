@@ -1,0 +1,39 @@
+<p>The following {{ plural('bug with a deadline needs', data, pword='bugs with a deadline need') }} attention.</p>
+<table {{ table_attrs }}>
+    <thead>
+        <tr>
+            <th>Bug</th>
+            <th>Summary</th>
+            <th>Component</th>
+            <th>Assignee</th>
+            <th>Deadline</th>
+            <th>When / problem</th>
+            <th>Stage</th>
+            <th>Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for i, (bugid, summary, product, component, assignee, due, when, stage, action) in enumerate(data) -%}
+            <tr {% if i % 2 == 0 %}bgcolor="#E0E0E0"
+            {% endif -%}
+            >
+            <td>
+                <a href="https://bugzilla.mozilla.org/show_bug.cgi?id={{ bugid }}">{{ bugid }}</a>
+            </td>
+            <td>{{ summary | e }}</td>
+            <td>{{ product | e }}::{{ component | e }}</td>
+            <td>{{ assignee | e }}</td>
+            <td>{{ due }}</td>
+            <td>{{ when | e }}</td>
+            <td>
+                {% if stage.name == "OVERDUE" %}
+                    <b>{{ stage }}</b>
+                {% else %}
+                    {{ stage }}
+                {% endif %}
+            </td>
+            <td>{{ action | e }}</td>
+        </tr>
+    {% endfor -%}
+</tbody>
+</table>

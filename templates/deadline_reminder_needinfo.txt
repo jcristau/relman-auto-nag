@@ -1,0 +1,16 @@
+{% set info = extra[bugid] -%}
+{{ info["marker"] }}
+{% if info["stage"] == "INVALID" -%}
+BugBot cannot work out when it is due: {{ info["error"] }}. Until this is fixed, nobody will be reminded about this deadline.
+:{{ nickname }}, could you please set the Deadline field of this bug to the date the work must be done by? If you cannot see that field, add `[deadline:2027-03-01]` to the whiteboard instead. The whiteboard can also have `[deadline-lead:45d]` and `[deadline-period:365d]`.
+{% elif info["stage"] == "UNASSIGNED" -%}
+It is due on {{ info["due"] }} ({{ info["when"] }}).
+:{{ nickname }}, could you please find someone to do the work and assign this bug to them?
+{% elif info["stage"] == "DUE_SOON" -%}
+It is due on {{ info["due"] }} ({{ info["when"] }}) and this bug is still open.
+:{{ nickname }}, please finish the work before then and resolve this bug. If you cannot make it, please say so here now, so that the deadline is not missed silently.
+{% else -%}
+It was due on {{ info["due"] }} ({{ info["when"] }}) and this bug is still open{% if not info["assigned"] %} and unassigned{% endif %}.
+:{{ nickname }}, please do the work as soon as possible, or explain here what is blocking it. Until this bug is resolved, BugBot will email about it on every run, copying more of the management chain over time.
+{% endif -%}
+{{ documentation }}
